@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>香港迪士尼春节之旅规划（2026年年初二）</title>
     <style>
+        :root {
+            --primary-color: #1a237e; /* 深邃夜空蓝 */
+            --secondary-color: #ffd700; /* 魔法金 */
+            --accent-color: #e91e63; /* 奇妙粉 */
+            --bg-color: #fdfbf7; /* 温暖羊皮纸色 */
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 25px rgba(0,0,0,0.15);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --font-serif: "Georgia", "Times New Roman", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,329 +28,503 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            font-family: var(--font-sans);
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(#e91e63 0.5px, transparent 0.5px),
+                radial-gradient(#1a237e 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-attachment: fixed; /* 魔法背景纹理 */
         }
 
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
             overflow: hidden;
+            position: relative;
+        }
+
+        /* 顶部装饰条 */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            z-index: 10;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3949ab 100%);
             color: white;
-            padding: 40px;
+            padding: 60px 20px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 魔法星光装饰 */
+        .header::after {
+            content: "✨";
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 2rem;
+            opacity: 0.5;
+            animation: twinkle 3s infinite;
+        }
+        
+        .header::before {
+            content: "🏰";
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            font-size: 4rem;
+            opacity: 0.2;
+            transform: rotate(-10deg);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 0.8; transform: scale(1.2); }
         }
 
         .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-family: var(--font-serif);
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
         }
 
         .header .subtitle {
             font-size: 1.2em;
-            opacity: 0.9;
+            opacity: 0.95;
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
         }
 
         .content {
             padding: 40px;
         }
 
+        @media (max-width: 768px) {
+            .container { margin: 0; border-radius: 0; }
+            .header h1 { font-size: 2em; }
+            .content { padding: 20px; }
+        }
+
         .section {
-            margin-bottom: 50px;
+            margin-bottom: 60px;
         }
 
         .section-title {
+            font-family: var(--font-serif);
             font-size: 1.8em;
-            color: #667eea;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            position: relative;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        /* 卡片风格 */
         .card {
-            background: #f8f9fa;
-            border-radius: 10px;
+            background: #fff;
+            border-radius: var(--radius-md);
             padding: 25px;
-            margin-bottom: 20px;
-            border-left: 4px solid #667eea;
+            margin-bottom: 25px;
+            border: 1px solid #f0f0f0;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(233, 30, 99, 0.2);
         }
 
         .card-title {
-            font-size: 1.3em;
-            color: #764ba2;
+            font-size: 1.25em;
+            color: var(--primary-color);
             margin-bottom: 15px;
-            font-weight: bold;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
+        /* 网格布局 */
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
             margin-bottom: 20px;
         }
 
         .info-item {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: linear-gradient(to bottom right, #ffffff, #f8f9fa);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: var(--shadow-sm);
         }
 
         .info-item strong {
-            color: #667eea;
+            color: var(--primary-color);
             display: block;
             margin-bottom: 8px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 表格优化 */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
             background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 600px;
         }
 
         th, td {
-            padding: 15px;
+            padding: 18px 20px;
             text-align: left;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid #f1f1f1;
         }
 
         th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--primary-color);
             color: white;
-            font-weight: bold;
+            font-weight: 600;
+            font-family: var(--font-serif);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
-        tr:hover {
-            background: #f8f9fa;
+        tr:last-child td { border-bottom: none; }
+        
+        tbody tr:nth-child(even) { background-color: #f8faff; }
+        
+        tbody tr:hover {
+            background-color: #fff9c4; /* 悬停时的淡金色 */
+            transition: background-color 0.2s;
         }
 
+        /* 时间轴优化 */
         .timeline {
             position: relative;
-            padding-left: 30px;
+            padding-left: 40px;
         }
 
         .timeline::before {
             content: '';
             position: absolute;
-            left: 10px;
-            top: 0;
+            left: 14px; /* 调整线的位置 */
+            top: 15px;
             bottom: 0;
-            width: 3px;
-            background: #667eea;
+            width: 2px;
+            background: #e0e0e0;
+            border-radius: 2px;
         }
 
         .timeline-item {
             position: relative;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 8px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fff;
+            border-radius: var(--radius-md);
+            border: 1px solid #eee;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(5px);
+            border-left-color: var(--secondary-color);
         }
 
         .timeline-item::before {
-            content: '';
+            content: '★'; /* 星星图标 */
             position: absolute;
-            left: -24px;
+            left: -39px; /* 调整图标位置 */
             top: 20px;
-            width: 12px;
-            height: 12px;
-            background: #764ba2;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            background: var(--secondary-color);
+            color: var(--primary-color);
             border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 0 0 3px #667eea;
+            font-size: 14px;
+            box-shadow: 0 0 0 4px white, 0 0 0 6px var(--secondary-color);
+            z-index: 2;
         }
+        
+        .timeline-item:last-child { margin-bottom: 0; }
 
         .time {
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-family: var(--font-sans);
+            display: inline-block;
+            background: rgba(233, 30, 99, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
         }
 
         .activity {
             color: #333;
+            font-weight: 500;
         }
 
         .note {
             color: #666;
             font-size: 0.9em;
-            font-style: italic;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
+        
+        .note::before { content: "💡"; font-size: 1.1em; }
 
+        /* 预算总结块 */
         .budget-summary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-color), #283593);
             color: white;
-            padding: 30px;
-            border-radius: 10px;
+            padding: 40px;
+            border-radius: var(--radius-md);
             text-align: center;
-            margin: 30px 0;
+            margin: 40px 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 金币装饰 */
+        .budget-summary::after {
+            content: "💰";
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 8rem;
+            opacity: 0.1;
+            transform: rotate(-20deg);
         }
 
         .budget-summary h2 {
+            font-family: var(--font-serif);
             font-size: 2em;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
         }
 
         .budget-summary .amount {
-            font-size: 2.5em;
-            font-weight: bold;
+            font-size: 3em;
+            font-weight: 800;
             margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
         .budget-summary .per-person {
-            font-size: 1.2em;
+            font-size: 1.3em;
             opacity: 0.9;
+            font-weight: 300;
         }
 
-        .source {
-            font-size: 0.85em;
-            color: #999;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed #ccc;
-            font-style: italic;
-        }
-
+        /* 徽章 */
         .badge {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: bold;
-            margin-right: 8px;
-            margin-bottom: 8px;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-left: 8px;
+            vertical-align: middle;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .badge-must {
-            background: #e74c3c;
+            background: #ff5252;
             color: white;
+            border: 1px solid #ff1744;
         }
 
         .badge-recommended {
-            background: #3498db;
+            background: #448aff;
             color: white;
+            border: 1px solid #2979ff;
         }
 
         .badge-optional {
-            background: #95a5a6;
+            background: #90a4ae;
             color: white;
         }
 
+        /* 提示框 */
         .tips {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
+            background: #fff8e1; /* 浅黄色 */
+            border-left: 5px solid var(--secondary-color);
+            padding: 25px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 30px 0;
+            position: relative;
         }
 
         .tips-title {
-            font-weight: bold;
-            color: #856404;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        ul {
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        .stars {
-            color: #f39c12;
-        }
-
-        .todo-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .todo-list li {
-            padding: 10px;
-            margin-bottom: 8px;
-            background: #f8f9fa;
-            border-radius: 5px;
+            font-weight: 700;
+            color: #f57f17; /* 深橙色 */
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 10px;
+            font-size: 1.1em;
         }
+
+        /* 列表优化 */
+        ul { padding-left: 20px; }
+        
+        .card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .card ul li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5em;
+            position: absolute;
+            left: -15px;
+            top: -5px;
+        }
+
+        .stars { color: #ffb300; letter-spacing: 2px; }
+
+        /* 待办清单 */
+        .todo-list { list-style: none; padding: 0; }
+        
+        .todo-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.2s;
+        }
+        
+        .todo-list li:hover { background: #f5faff; }
 
         .todo-list li::before {
-            content: '☐';
-            font-size: 1.2em;
-            color: #667eea;
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
         }
 
-        .highlight {
-            background: #fff3cd;
-            padding: 2px 6px;
-            border-radius: 3px;
-        }
-
+        /* 路线图 */
         .route {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 30px;
+            border-radius: var(--radius-md);
             margin: 20px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--accent-color);
         }
 
         .route-step {
             display: flex;
             align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #e0e0e0;
+            justify-content: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            flex-wrap: wrap;
         }
 
-        .route-step:last-child {
-            border-bottom: none;
+        .route-step:last-child { border-bottom: none; }
+
+        .route-step strong {
+            background: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #333;
         }
 
         .route-arrow {
-            color: #667eea;
-            font-size: 1.5em;
+            color: var(--accent-color);
+            font-size: 1.2em;
             margin: 0 15px;
         }
 
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.8em;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            table {
-                font-size: 0.9em;
-            }
-            
-            th, td {
-                padding: 10px;
-            }
+        .source {
+            font-size: 0.85em;
+            color: #90a4ae;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            font-style: italic;
+            text-align: right;
         }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            background: #f0f4f8;
+            color: var(--primary-color);
+            font-weight: bold;
+            border-top: 1px solid #e0e0e0;
+        }
+
     </style>
 </head>
 <body>
@@ -353,7 +543,7 @@
                         <strong>👥 出行人员</strong>
                         4位成人（含2位60岁长辈）<br>
                         1位5岁男童<br>
-                        共5人
+                        <span style="color:var(--accent-color); font-weight:bold;">共5人</span>
                     </div>
                     <div class="info-item">
                         <strong>📅 出行时间</strong>
@@ -377,63 +567,68 @@
             <!-- 价格参考 -->
             <div class="section">
                 <div class="section-title">💰 价格参考</div>
-                <div class="card">
-                    <div class="card-title">门票价格</div>
-                    <ul>
-                        <li><strong>成人1日票：</strong>约 HK$ 800+（春节涨价预估）</li>
-                        <li><strong>儿童1日票（3-11岁）：</strong>约 HK$ 600+（春节涨价预估）</li>
-                        <li><strong>2日票优惠：</strong>比买2张1日票便宜约 15-20%</li>
-                    </ul>
-                    <div class="source">来源：2025年香港迪士尼官网数据，2026年价格待确认</div>
-                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="card">
+                        <div class="card-title">🎟️ 门票价格</div>
+                        <ul>
+                            <li><strong>成人1日票：</strong>约 HK$ 800+（春节涨价预估）</li>
+                            <li><strong>儿童1日票（3-11岁）：</strong>约 HK$ 600+（春节涨价预估）</li>
+                            <li><strong>2日票优惠：</strong>比买2张1日票便宜约 15-20%</li>
+                        </ul>
+                        <div class="source">来源：2025年香港迪士尼官网数据，2026年价格待确认</div>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">速通卡（Disney Premier Access）</div>
-                    <ul>
-                        <li><strong>热门项目：</strong>HK$ 120-200/人/项目</li>
-                        <li><strong>一般项目：</strong>HK$ 60-100/人/项目</li>
-                        <li><strong>建议购买项目：</strong>迷离大宅、灰熊山谷极速矿车、铁甲奇侠飞行之旅</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网</div>
-                </div>
+                    <div class="card">
+                        <div class="card-title">⚡ 速通卡 (Premier Access)</div>
+                        <ul>
+                            <li><strong>热门项目：</strong>HK$ 120-200/人/项目</li>
+                            <li><strong>一般项目：</strong>HK$ 60-100/人/项目</li>
+                            <li><strong>建议购买：</strong>迷离大宅、灰熊山谷、铁甲奇侠</li>
+                        </ul>
+                        <div class="source">来源：香港迪士尼官网</div>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">提前入园（Magic Morning Access）</div>
-                    <ul>
-                        <li><strong>价格：</strong>约 HK$ 150-200/人</li>
-                        <li><strong>优势：</strong>提前30分钟入园，可快速游玩热门项目</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网</div>
-                </div>
+                    <div class="card">
+                        <div class="card-title">🌅 提前入园 (Magic Morning)</div>
+                        <ul>
+                            <li><strong>价格：</strong>约 HK$ 150-200/人</li>
+                            <li><strong>优势：</strong>提前30分钟入园，抢先体验热门项目</li>
+                        </ul>
+                        <div class="source">来源：香港迪士尼官网</div>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">商务车包车</div>
-                    <ul>
-                        <li><strong>单程：</strong>约 RMB 800-1200/车（7座商务车）</li>
-                        <li><strong>往返：</strong>约 RMB 1500-2200/车</li>
-                        <li><strong>春节可能涨价：</strong>预计 RMB 2000-3000/车（往返）</li>
-                    </ul>
-                    <div class="source">来源：深圳跨境包车市场调研（2025年数据）</div>
+                    <div class="card">
+                        <div class="card-title">🚐 商务车包车</div>
+                        <ul>
+                            <li><strong>单程：</strong>约 RMB 800-1200/车（7座）</li>
+                            <li><strong>往返：</strong>约 RMB 1500-2200/车</li>
+                            <li><strong>春节预估：</strong>RMB 2000-3000/车（往返）</li>
+                        </ul>
+                        <div class="source">来源：深圳跨境包车市场调研（2025年数据）</div>
+                    </div>
                 </div>
-
-                <div class="card">
-                    <div class="card-title">迪士尼附近酒店</div>
-                    <ul>
-                        <li><strong>迪士尼好莱坞酒店：</strong>约 HK$ 2000-3500/晚（春节可能 HK$ 4000-6000）</li>
-                        <li><strong>迪士尼探索家度假酒店：</strong>约 HK$ 2500-4000/晚（春节可能 HK$ 5000-7000）<span class="badge badge-recommended">推荐</span></li>
-                        <li><strong>大屿山附近其他酒店：</strong>约 HK$ 1500-2500/晚（春节可能 HK$ 3000-4500）</li>
-                    </ul>
-                    <div class="source">来源：各大旅游平台（携程、飞猪、Booking）</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title">餐饮参考</div>
-                    <ul>
-                        <li><strong>园内快餐：</strong>HK$ 80-150/人/餐</li>
-                        <li><strong>园内餐厅：</strong>HK$ 200-400/人/餐</li>
-                        <li><strong>园外餐饮：</strong>HK$ 60-120/人/餐</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网及游客实测</div>
+                
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-title">🏨 酒店与餐饮</div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <strong>酒店参考：</strong>
+                            <ul>
+                                <li><strong>好莱坞酒店：</strong>HK$ 2-3.5k (春节 4-6k)</li>
+                                <li><strong>探索家酒店：</strong>HK$ 2.5-4k (春节 5-7k) <span class="badge badge-recommended">推荐</span></li>
+                                <li><strong>附近酒店：</strong>HK$ 1.5-2.5k (春节 3-4.5k)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>餐饮参考：</strong>
+                            <ul>
+                                <li><strong>快餐：</strong>HK$ 80-150/人</li>
+                                <li><strong>正餐：</strong>HK$ 200-400/人</li>
+                                <li><strong>园外：</strong>HK$ 60-120/人</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="source">来源：各大旅游平台及官网</div>
                 </div>
             </div>
 
@@ -441,60 +636,59 @@
             <div class="section">
                 <div class="section-title">🎢 游玩项目安排</div>
                 
-                <div class="card">
-                    <div class="card-title">轻松项目（适合长辈和儿童）</div>
-                    <ul>
-                        <li><strong>小小世界</strong> - 经典必玩，适合所有年龄 <span class="badge badge-must">必玩</span></li>
-                        <li><strong>迪士尼魔法书房</strong> - 室内演出，轻松舒适 <span class="badge badge-must">必看</span></li>
-                        <li><strong>米奇魔法交响乐</strong> - 音乐演出，适合全家</li>
-                        <li><strong>森林河流之旅</strong> - 缓慢漂流，适合长辈</li>
-                        <li><strong>小熊维尼历险之旅</strong> - 温馨可爱，适合儿童</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网项目介绍</div>
-                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="card">
+                        <div class="card-title" style="color: #4caf50;">🍃 轻松项目（长辈/儿童）</div>
+                        <ul>
+                            <li><strong>小小世界</strong> <span class="badge badge-must">必玩</span></li>
+                            <li><strong>迪士尼魔法书房</strong> <span class="badge badge-must">必看</span></li>
+                            <li><strong>米奇魔法交响乐</strong> - 音乐演出</li>
+                            <li><strong>森林河流之旅</strong> - 缓慢漂流</li>
+                            <li><strong>小熊维尼历险之旅</strong></li>
+                        </ul>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">中等刺激（适合成人）</div>
-                    <ul>
-                        <li><strong>灰熊山谷极速矿车</strong> - 过山车，建议买速通卡 <span class="badge badge-must">必玩</span></li>
-                        <li><strong>迷离大宅</strong> - 鬼屋，建议买速通卡 <span class="badge badge-must">必玩</span></li>
-                        <li><strong>铁甲奇侠飞行之旅</strong> - 漫威主题，建议买速通卡 <span class="badge badge-must">必玩</span></li>
-                        <li><strong>冲天遥控车</strong> - 旋转类，中等刺激</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网项目介绍</div>
-                </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #f44336;">🔥 中等刺激（成人）</div>
+                        <ul>
+                            <li><strong>灰熊山谷极速矿车</strong> <span class="badge badge-must">必玩</span></li>
+                            <li><strong>迷离大宅</strong> <span class="badge badge-must">必玩</span></li>
+                            <li><strong>铁甲奇侠飞行之旅</strong> <span class="badge badge-must">必玩</span></li>
+                            <li><strong>冲天遥控车</strong></li>
+                        </ul>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">儿童最爱</div>
-                    <ul>
-                        <li><strong>玩具总动员大本营</strong> - 整个区域都适合儿童</li>
-                        <li><strong>蚁侠与黄蜂女：击战特攻</strong> - 射击游戏，儿童喜欢 <span class="badge badge-recommended">新增推荐</span></li>
-                        <li><strong>旋转木马</strong> - 经典项目</li>
-                        <li><strong>小飞象</strong> - 儿童最爱</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网 + Gemini AI 优化建议</div>
-                </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #2196f3;">🎈 儿童最爱</div>
+                        <ul>
+                            <li><strong>玩具总动员大本营</strong></li>
+                            <li><strong>蚁侠与黄蜂女</strong> <span class="badge badge-recommended">推荐</span></li>
+                            <li><strong>旋转木马</strong></li>
+                            <li><strong>小飞象</strong></li>
+                        </ul>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">演出和游行</div>
-                    <ul>
-                        <li><strong>"We Love Mickey!" 街头派对</strong> - 免费演出</li>
-                        <li><strong>星光亮影</strong> - 夜间灯光秀，必看 <span class="badge badge-must">必看</span></li>
-                        <li><strong>迪士尼烟花汇演</strong> - 压轴演出，必看 <span class="badge badge-must">必看</span></li>
-                        <li><strong>狮子王庆典</strong> - 大型百老汇式歌舞剧 <span class="badge badge-recommended">强烈推荐</span></li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网 + Gemini AI 优化建议</div>
+                    <div class="card">
+                        <div class="card-title" style="color: #9c27b0;">🎭 演出和游行</div>
+                        <ul>
+                            <li><strong>"We Love Mickey!" 街头派对</strong></li>
+                            <li><strong>星光亮影</strong> <span class="badge badge-must">夜间必看</span></li>
+                            <li><strong>迪士尼烟花汇演</strong> <span class="badge badge-must">压轴</span></li>
+                            <li><strong>狮子王庆典</strong> <span class="badge badge-recommended">强烈推荐</span></li>
+                        </ul>
+                    </div>
                 </div>
+                <div class="source">来源：香港迪士尼官网 + Gemini AI 优化建议</div>
             </div>
 
             <!-- 优化后的游玩路线 -->
             <div class="section">
-                <div class="section-title">🗺️ 优化后的游玩路线</div>
+                <div class="section-title">🗺️ 优化游玩路线（逆时针策略）</div>
+                
                 <div class="tips">
-                    <div class="tips-title">💡 逆时针"少走回头路"策略</div>
-                    <p>采用逆时针路线，将热门且耗体力的项目放在上午，下午以看秀和舒缓项目为主。</p>
+                    <div class="tips-title">💡 核心策略</div>
+                    <p>采用逆时针路线，将热门且耗体力的项目放在上午，下午以看秀和舒缓项目为主。进门右手边的"明日世界"上午排队相对较短。</p>
                 </div>
-                <div class="source">来源：Gemini AI 优化建议</div>
 
                 <div class="route">
                     <div class="route-step">
@@ -520,470 +714,335 @@
                     </div>
                 </div>
                 <div class="source">来源：Gemini AI 优化建议</div>
-
-                <div class="tips">
-                    <div class="tips-title">✨ 优化理由</div>
-                    <ul>
-                        <li>进门右手边的"明日世界"上午排队相对较短</li>
-                        <li>中午最热/最累时，刚好在"探险世界"或"迷离庄园"附近，树荫多且有大型室内剧场</li>
-                    </ul>
-                </div>
-                <div class="source">来源：Gemini AI 优化建议</div>
             </div>
 
             <!-- 项目优先级表格 -->
             <div class="section">
-                <div class="section-title">📊 项目优先级与取舍建议</div>
-            </div>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>区域</th>
-                        <th>项目</th>
-                        <th>推荐指数</th>
-                        <th>适合人群</th>
-                        <th>建议</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>明日世界</strong></td>
-                        <td>铁甲奇侠飞行之旅</td>
-                        <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td><strong>必玩。</strong>5岁男童最爱。排队超45分钟建议用尊享卡</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td>蚁侠与黄蜂女</td>
-                        <td><span class="stars">⭐⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td><strong>新增推荐。</strong>互动射击游戏，男孩非常喜欢，排队通常较快</td>
-                    </tr>
-                    <tr>
-                        <td><strong>幻想世界</strong></td>
-                        <td>米奇魔法书房</td>
-                        <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td><strong>必看。</strong>室内有座有空调，高质量歌舞。需提前30分钟排队或买预约卡</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td>小小世界</td>
-                        <td><span class="stars">⭐⭐⭐⭐</span></td>
-                        <td>长辈/儿童</td>
-                        <td><strong>必玩。</strong>坐船吹空调，非常轻松，排队通常很快</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td>米奇幻想曲</td>
-                        <td><span class="stars">⭐⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td>3D电影，随时可进，适合作为"走累了进去歇脚"的备选</td>
-                    </tr>
-                    <tr>
-                        <td><strong>反斗奇兵</strong></td>
-                        <td>转转弹弓狗</td>
-                        <td><span class="stars">⭐⭐⭐</span></td>
-                        <td>儿童</td>
-                        <td>热门但排队极慢。如果排队>40分钟，建议放弃，只拍照</td>
-                    </tr>
-                    <tr>
-                        <td><strong>迷离庄园</strong></td>
-                        <td>迷离大宅</td>
-                        <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td><strong>香港独有，必玩。</strong>无轨道电磁车，视觉效果极佳。长辈也能接受</td>
-                    </tr>
-                    <tr>
-                        <td><strong>灰熊山谷</strong></td>
-                        <td>灰熊山极速矿车</td>
-                        <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                        <td>成人</td>
-                        <td><strong>必玩。</strong>最好玩的过山车。长辈和5岁儿童不宜，建议成人轮流去玩</td>
-                    </tr>
-                    <tr>
-                        <td><strong>探险世界</strong></td>
-                        <td>森林河流之旅</td>
-                        <td><span class="stars">⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td>长辈喜欢。分普通话/粤语/英语通道</td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td>狮子王庆典</td>
-                        <td><span class="stars">⭐⭐⭐⭐</span></td>
-                        <td>全员</td>
-                        <td><strong>强烈推荐。</strong>大型百老汇式歌舞剧，场面震撼，下午休息腿脚的最佳场所</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="source">来源：Gemini AI 优化建议</div>
-
-            <!-- 详细行程表 -->
-            <div class="section">
-                <div class="section-title">📓 详细行程表（方案一：2天1夜）</div>
-                
-                <div class="card">
-                    <div class="card-title">Day 1（年初二）</div>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="time">08:00-09:00</div>
-                            <div class="activity">从福田出发，商务车接人</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">09:00-11:00</div>
-                            <div class="activity">赴香港迪士尼（跨境约2小时）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">11:00-12:00</div>
-                            <div class="activity">办理入园手续，购买速通卡</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">12:00-13:00</div>
-                            <div class="activity">午餐（园内或园外）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">13:00-14:30</div>
-                            <div class="activity">游玩轻松项目（小小世界、魔法书房）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">14:30-16:00</div>
-                            <div class="activity">游玩儿童项目（玩具总动员大本营）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">16:00-17:30</div>
-                            <div class="activity">游玩中等刺激项目（灰熊山谷，使用速通卡）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">17:30-19:00</div>
-                            <div class="activity">晚餐（园内餐厅）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">19:00-20:30</div>
-                            <div class="activity">观看演出（米奇魔法交响乐）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">20:30-21:30</div>
-                            <div class="activity">入住迪士尼附近酒店</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">21:30-22:00</div>
-                            <div class="activity">休息，准备第二天</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title">Day 2（年初三）- 优化后</div>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="time">08:00-08:30</div>
-                            <div class="activity">酒店早餐</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">08:30-09:00</div>
-                            <div class="activity">提前入园（Magic Morning Access）</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">09:00-10:00</div>
-                            <div class="activity"><strong>黄金一小时：</strong>直奔【明日世界】刷完铁甲奇侠和蚁人</div>
-                            <div class="note">优化建议：进门右手边排队相对较短</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">10:00-12:00</div>
-                            <div class="activity">【幻想世界】。玩小小世界、小飞象、看米奇魔法书房</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">12:00-13:30</div>
-                            <div class="activity">错峰午餐。建议在大冒险家餐厅（迷离庄园，有清真和东南亚风味，长辈较适应）</div>
-                            <div class="note">优化建议：错峰用餐，避开高峰</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">13:30-15:30</div>
-                            <div class="activity">【反斗奇兵】+【迷离庄园】。成人去玩"灰熊山谷"时，长辈带孩子在附近休息</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">15:30-17:00</div>
-                            <div class="activity">【探险世界】。看《狮子王庆典》或坐森林河流之旅</div>
-                            <div class="note">优化建议：利用剧场作为长辈"回血站"</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">17:00-18:30</div>
-                            <div class="activity">补漏或二刷喜欢的项目，逛美国小镇大街商店</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">18:30-20:00</div>
-                            <div class="activity">晚餐 + 找位置等烟花</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">20:00-21:00</div>
-                            <div class="activity">观看"星梦光影之旅"烟花汇演</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">21:00-23:00</div>
-                            <div class="activity">返程福田，商务车送回</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="source">来源：基础方案 + Gemini AI 优化建议</div>
-            </div>
-
-            <!-- 预算估算 -->
-            <div class="section">
-                <div class="section-title">💵 预算估算（方案一：2天1夜）</div>
-                
-                <table>
-                    <thead>
-                        <tr>
-                            <th>类别</th>
-                            <th>明细</th>
-                            <th>金额（港币）</th>
-                            <th>金额（人民币）</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td rowspan="3"><strong>门票费用</strong></td>
-                            <td>成人1日票 × 4人</td>
-                            <td>HK$ 3,200</td>
-                            <td>RMB 2,960</td>
-                        </tr>
-                        <tr>
-                            <td>儿童1日票 × 1人</td>
-                            <td>HK$ 600</td>
-                            <td>RMB 555</td>
-                        </tr>
-                        <tr>
-                            <td><strong>小计</strong></td>
-                            <td><strong>HK$ 3,800</strong></td>
-                            <td><strong>RMB 3,515</strong></td>
-                        </tr>
-                        <tr>
-                            <td rowspan="4"><strong>速通卡费用</strong></td>
-                            <td>迷离大宅 × 5人</td>
-                            <td>HK$ 750</td>
-                            <td>RMB 695</td>
-                        </tr>
-                        <tr>
-                            <td>灰熊山谷 × 5人</td>
-                            <td>HK$ 500</td>
-                            <td>RMB 463</td>
-                        </tr>
-                        <tr>
-                            <td>铁甲奇侠 × 5人</td>
-                            <td>HK$ 750</td>
-                            <td>RMB 695</td>
-                        </tr>
-                        <tr>
-                            <td><strong>小计</strong></td>
-                            <td><strong>HK$ 2,000</strong></td>
-                            <td><strong>RMB 1,853</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>提前入园费用</strong></td>
-                            <td>Magic Morning × 5人</td>
-                            <td>HK$ 1,000</td>
-                            <td>RMB 926</td>
-                        </tr>
-                        <tr>
-                            <td><strong>交通费用</strong></td>
-                            <td>商务车往返（春节涨价预估）</td>
-                            <td>-</td>
-                            <td>RMB 2,500</td>
-                        </tr>
-                        <tr>
-                            <td><strong>住宿费用</strong></td>
-                            <td>迪士尼附近酒店 1晚（春节涨价预估）</td>
-                            <td>HK$ 4,500</td>
-                            <td>RMB 4,167</td>
-                        </tr>
-                        <tr>
-                            <td rowspan="6"><strong>餐饮费用</strong></td>
-                            <td>Day 1 午餐</td>
-                            <td>HK$ 750</td>
-                            <td>RMB 695</td>
-                        </tr>
-                        <tr>
-                            <td>Day 1 晚餐</td>
-                            <td>HK$ 1,500</td>
-                            <td>RMB 1,390</td>
-                        </tr>
-                        <tr>
-                            <td>Day 2 早餐（酒店）</td>
-                            <td>HK$ 1,000</td>
-                            <td>RMB 926</td>
-                        </tr>
-                        <tr>
-                            <td>Day 2 午餐</td>
-                            <td>HK$ 750</td>
-                            <td>RMB 695</td>
-                        </tr>
-                        <tr>
-                            <td>Day 2 晚餐</td>
-                            <td>HK$ 1,500</td>
-                            <td>RMB 1,390</td>
-                        </tr>
-                        <tr>
-                            <td><strong>小计</strong></td>
-                            <td><strong>HK$ 5,500</strong></td>
-                            <td><strong>RMB 5,096</strong></td>
-                        </tr>
-                        <tr>
-                            <td rowspan="3"><strong>其他费用</strong></td>
-                            <td>纪念品</td>
-                            <td>-</td>
-                            <td>RMB 1,000</td>
-                        </tr>
-                        <tr>
-                            <td>应急费用</td>
-                            <td>-</td>
-                            <td>RMB 1,000</td>
-                        </tr>
-                        <tr>
-                            <td><strong>小计</strong></td>
-                            <td>-</td>
-                            <td><strong>RMB 2,000</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="budget-summary">
-                    <h2>💰 总预算</h2>
-                    <div class="amount">HK$ 16,800（约 RMB 20,057）</div>
-                    <div class="per-person">人均预算：约 RMB 4,011</div>
-                </div>
-                <div class="source">来源：2025年价格数据，2026年春节价格待确认</div>
-
-                <div class="tips">
-                    <div class="tips-title">💡 预算优化建议</div>
-                    <ul>
-                        <li><strong>包车：</strong>确认双牌车，能否人车同检（对长辈很重要）</li>
-                        <li><strong>住宿：</strong>推荐迪士尼探索家度假酒店（设施新，有两张大床）</li>
-                        <li><strong>餐饮：</strong>提前在 Klook/Trip/飞猪买"二合一餐券"，比现场便宜 20%</li>
-                        <li><strong>尊享卡：</strong>建议预留 RMB 3,000（春节提升体验最关键）</li>
-                    </ul>
+                <div class="section-title">📊 项目优先级建议表</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>区域</th>
+                                <th>项目</th>
+                                <th>指数</th>
+                                <th>适合人群</th>
+                                <th>Gemini 建议</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>明日世界</strong></td>
+                                <td>铁甲奇侠飞行之旅</td>
+                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td><strong>必玩。</strong>5岁男童最爱。排队超45分钟建议用尊享卡</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>蚁侠与黄蜂女</td>
+                                <td><span class="stars">⭐⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td><strong>新增推荐。</strong>互动射击，男孩喜欢，排队快</td>
+                            </tr>
+                            <tr>
+                                <td><strong>幻想世界</strong></td>
+                                <td>米奇魔法书房</td>
+                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td><strong>必看。</strong>室内空调，需提前30分钟排队</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>小小世界</td>
+                                <td><span class="stars">⭐⭐⭐⭐</span></td>
+                                <td>长辈/儿童</td>
+                                <td><strong>必玩。</strong>坐船吹空调，非常轻松</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>米奇幻想曲</td>
+                                <td><span class="stars">⭐⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td>3D电影，歇脚备选</td>
+                            </tr>
+                            <tr>
+                                <td><strong>反斗奇兵</strong></td>
+                                <td>转转弹弓狗</td>
+                                <td><span class="stars">⭐⭐⭐</span></td>
+                                <td>儿童</td>
+                                <td>排队极慢。>40分钟建议放弃</td>
+                            </tr>
+                            <tr>
+                                <td><strong>迷离庄园</strong></td>
+                                <td>迷离大宅</td>
+                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td><strong>必玩。</strong>视觉效果极佳，长辈也能接受</td>
+                            </tr>
+                            <tr>
+                                <td><strong>灰熊山谷</strong></td>
+                                <td>灰熊山极速矿车</td>
+                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
+                                <td>成人</td>
+                                <td><strong>必玩。</strong>最好玩的过山车，长辈不宜</td>
+                            </tr>
+                            <tr>
+                                <td><strong>探险世界</strong></td>
+                                <td>森林河流之旅</td>
+                                <td><span class="stars">⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td>长辈喜欢，分语言通道</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>狮子王庆典</td>
+                                <td><span class="stars">⭐⭐⭐⭐</span></td>
+                                <td>全员</td>
+                                <td><strong>强烈推荐。</strong>场面震撼，下午休息腿脚最佳</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
                 <div class="source">来源：Gemini AI 优化建议</div>
             </div>
 
-            <!-- 特殊照顾建议 -->
+            <!-- 详细行程表 -->
             <div class="section">
-                <div class="section-title">👨‍👩‍👧‍👦 特殊照顾建议（长辈 & 儿童）</div>
+                <div class="section-title">📓 详细行程 (2天1夜)</div>
                 
-                <div class="card">
-                    <div class="card-title">🛒 租赁童车（强烈建议）</div>
-                    <ul>
-                        <li>虽然孩子5岁了，但香港迪士尼走一天步数轻松过2万</li>
-                        <li>一定要租一辆婴儿车（园区门口可租，也可自带）</li>
-                        <li>孩子不坐时，可以放长辈的背包和外套，这是"救命"的神器</li>
-                    </ul>
-                    <div class="source">来源：Gemini AI 优化建议</div>
-                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h3 style="color:var(--primary-color); margin-bottom:20px; font-family:var(--font-serif);">🌞 Day 1（年初二）</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="time">08:00</div>
+                                <div class="activity">从福田出发，商务车接人</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">09:00</div>
+                                <div class="activity">赴香港迪士尼（跨境约2小时）</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">11:00</div>
+                                <div class="activity">办理入园手续，购买速通卡</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">12:00</div>
+                                <div class="activity">午餐（园内或园外）</div>
+                            </div>
+                            <div class="timeline timeline-item">
+                                <div class="time">13:00</div>
+                                <div class="activity">游玩轻松项目（小小世界、魔法书房）</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">14:30</div>
+                                <div class="activity">游玩儿童项目（玩具总动员大本营）</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">16:00</div>
+                                <div class="activity">游玩中等刺激项目（灰熊山谷，使用速通卡）</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">17:30</div>
+                                <div class="activity">晚餐（园内餐厅）</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">19:00</div>
+                                <div class="activity">观看演出（米奇魔法交响乐）</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">20:30</div>
+                                <div class="activity">入住迪士尼附近酒店</div>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="card">
-                    <div class="card-title">🪑 长辈的休息点</div>
-                    <ul>
-                        <li>长辈可能对排队很敏感。利用APP查看排队时间，如果超过60分钟，果断放弃</li>
-                        <li>多利用剧场（魔法书房、狮子王、米奇幻想曲）作为长辈的"回血站"</li>
-                    </ul>
-                    <div class="source">来源：Gemini AI 优化建议</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title">🍜 饮食习惯</div>
-                    <ul>
-                        <li>园区大多是西式简餐。如果长辈有"中国胃"，建议去广场饭店（粤菜，需提前预约）或大冒险家餐厅（有米饭套餐）</li>
-                        <li>记得自带保温杯，园区有很多饮水机提供热水</li>
-                    </ul>
-                    <div class="source">来源：Gemini AI 优化建议</div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <h3 style="color:var(--primary-color); margin-bottom:20px; font-family:var(--font-serif);">🌙 Day 2（年初三）<span class="badge badge-recommended">优化版</span></h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="time">08:00</div>
+                                <div class="activity">酒店早餐</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">08:30</div>
+                                <div class="activity">提前入园 (Magic Morning Access)</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">09:00</div>
+                                <div class="activity"><strong>黄金一小时：</strong>【明日世界】刷完铁甲奇侠和蚁人</div>
+                                <div class="note">优化建议：进门右手边排队相对较短</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">10:00</div>
+                                <div class="activity">【幻想世界】小小世界、小飞象、魔法书房</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">12:00</div>
+                                <div class="activity">错峰午餐 @大冒险家餐厅（迷离庄园）</div>
+                                <div class="note">有清真/东南亚风味，长辈较适应</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">13:30</div>
+                                <div class="activity">【反斗奇兵】+【迷离庄园】</div>
+                                <div class="note">成人去"灰熊山谷"时，长辈带孩子在附近休息</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">15:30</div>
+                                <div class="activity">【探险世界】《狮子王庆典》或森林河流</div>
+                                <div class="note">利用剧场作为长辈"回血站"</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">17:00</div>
+                                <div class="activity">补漏或二刷，逛小镇大街商店</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">18:30</div>
+                                <div class="activity">晚餐 + 找位置等烟花</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">20:00</div>
+                                <div class="activity">观看"星梦光影之旅"烟花汇演</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time">21:00</div>
+                                <div class="activity">返程福田，商务车送回</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- 春节特殊注意事项 -->
+            <!-- 预算估算 -->
             <div class="section">
-                <div class="section-title">🎊 春节期间特殊注意事项</div>
+                <div class="section-title">💵 预算估算</div>
                 
-                <div class="card">
-                    <div class="card-title">⚡ 必须购买"尊享卡"（Premier Access）</div>
-                    <ul>
-                        <li>年初二的人流绝对不是普通周末能比的</li>
-                        <li>至少给4位成人买（或者只给2位想玩刺激项目的成人买）</li>
-                        <li>重点覆盖：铁甲奇侠、灰熊山谷、迷离大宅。这能节省至少2-3小时的排队时间</li>
-                    </ul>
-                    <div class="source">来源：Gemini AI 优化建议</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>类别</th>
+                                <th>明细</th>
+                                <th>金额（港币）</th>
+                                <th>金额（人民币）</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>门票</strong></td>
+                                <td>成人x4 + 儿童x1 (1日票)</td>
+                                <td>HK$ 3,800</td>
+                                <td>RMB 3,515</td>
+                            </tr>
+                            <tr>
+                                <td><strong>速通卡</strong></td>
+                                <td>3个项目 x 5人</td>
+                                <td>HK$ 2,000</td>
+                                <td>RMB 1,853</td>
+                            </tr>
+                            <tr>
+                                <td><strong>提前入园</strong></td>
+                                <td>Magic Morning x 5人</td>
+                                <td>HK$ 1,000</td>
+                                <td>RMB 926</td>
+                            </tr>
+                            <tr>
+                                <td><strong>交通</strong></td>
+                                <td>商务车往返（春节）</td>
+                                <td>-</td>
+                                <td>RMB 2,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>住宿</strong></td>
+                                <td>附近酒店 1晚（春节）</td>
+                                <td>HK$ 4,500</td>
+                                <td>RMB 4,167</td>
+                            </tr>
+                            <tr>
+                                <td><strong>餐饮</strong></td>
+                                <td>2天所有正餐+早餐</td>
+                                <td>HK$ 5,500</td>
+                                <td>RMB 5,096</td>
+                            </tr>
+                            <tr>
+                                <td><strong>其他</strong></td>
+                                <td>纪念品 + 应急</td>
+                                <td>-</td>
+                                <td>RMB 2,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <div class="card">
-                    <div class="card-title">📱 APP预约</div>
-                    <ul>
-                        <li>下载 HK Disneyland APP</li>
-                        <li>入园后可能需要预约特定与卡通人物合影的名额</li>
-                    </ul>
-                    <div class="source">来源：香港迪士尼官网</div>
+                <div class="budget-summary">
+                    <h2>💰 总预算预估</h2>
+                    <div class="amount">HK$ 16,800（约 RMB 20,057）</div>
+                    <div class="per-person">人均预算：约 RMB 4,011</div>
                 </div>
 
-                <div class="card">
-                    <div class="card-title">🎆 烟花观赏位</div>
-                    <ul>
-                        <li>春节看烟花人山人海</li>
-                        <li>如果不想提前1小时坐在冰冷的水泥地上占位，可以考虑购买"长桌宴+烟花预留位"的套票</li>
-                    </ul>
-                    <div class="source">来源：Gemini AI 优化建议</div>
-                </div>
-            </div>
-
-            <!-- 温馨提示 -->
-            <div class="section">
-                <div class="section-title">💡 温馨提示</div>
                 <div class="tips">
+                    <div class="tips-title">💡 省钱与避坑</div>
                     <ul>
-                        <li><strong>提前预订：</strong>春节期间票务和酒店紧张，建议提前1-2个月预订</li>
-                        <li><strong>携带物品：</strong>港澳通行证、充电宝、舒适鞋子、防晒用品</li>
-                        <li><strong>长辈照顾：</strong>安排适中节奏，注意休息，避免过度疲劳</li>
-                        <li><strong>儿童照顾：</strong>准备零食、水、儿童推车（可租赁）</li>
-                        <li><strong>天气准备：</strong>2月香港天气较凉，准备外套</li>
-                        <li><strong>网络：</strong>准备香港流量卡或开通漫游</li>
-                        <li><strong>货币：</strong>准备港币现金（部分小店可能不支持电子支付）</li>
+                        <li><strong>包车：</strong>确认双牌车，能否人车同检（方便长辈）。</li>
+                        <li><strong>住宿：</strong>推荐迪士尼探索家度假酒店（设施新）。</li>
+                        <li><strong>餐饮：</strong>提前在旅游APP买"二合一餐券"，省20%。</li>
+                        <li><strong>尊享卡：</strong>春节体验关键，建议预留 RMB 3,000 预算。</li>
                     </ul>
                 </div>
-                <div class="source">来源：综合建议</div>
             </div>
 
-            <!-- 待确认事项 -->
+            <!-- 特殊照顾与注意事项 -->
             <div class="section">
-                <div class="section-title">📝 待确认事项</div>
+                <div class="section-title">👨👩👧👦 特别关怀 & 春节贴士</div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="card">
+                        <div class="card-title">👵 长辈关怀</div>
+                        <ul>
+                            <li><strong>休息点：</strong>排队超60分钟果断放弃。利用剧场（魔法书房、狮子王）回血。</li>
+                            <li><strong>饮食：</strong>长辈有"中国胃"去广场饭店或大冒险家餐厅。</li>
+                            <li><strong>热水：</strong>记得自带保温杯。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">👶 儿童关怀</div>
+                        <ul>
+                            <li><strong>租童车：</strong>强烈建议！步数轻松过2万，童车能放包也能救命。</li>
+                            <li><strong>衣物：</strong>2月香港较凉，备外套。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">🧧 春节特供</div>
+                        <ul>
+                            <li><strong>尊享卡：</strong>春节人流巨大，必须买（至少给成人买）。</li>
+                            <li><strong>烟花位：</strong>不想坐水泥地提前等，可买"长桌宴+烟花位"套票。</li>
+                            <li><strong>APP预约：</strong>入园后留意APP预约合影名额。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 待办事项 -->
+            <div class="section">
+                <div class="section-title">📝 待办清单</div>
                 <ul class="todo-list">
                     <li>确认2026年春节年初二具体日期</li>
                     <li>确认2026年最新门票价格</li>
                     <li>确认速通卡和提前入园价格</li>
                     <li>确认商务车包车价格（春节）</li>
-                    <li>确认酒店 availability 和价格（春节）</li>
+                    <li>确认酒店房态和价格（春节）</li>
                     <li>提前预订门票和酒店</li>
                     <li>提前预订联系商务车</li>
                 </ul>
-                <div class="source">来源：待办事项清单</div>
             </div>
-
-            <!-- 参考信息来源汇总 -->
-            <div class="section">
-                <div class="section-title">📚 参考信息来源汇总</div>
-                <div class="card">
-                    <ul>
-                        <li><strong>香港迪士尼官网：</strong>门票价格、项目介绍、速通卡信息、提前入园信息</li>
-                        <li><strong>深圳跨境包车市场调研：</strong>商务车包车价格（2025年数据）</li>
-                        <li><strong>各大旅游平台：</strong>酒店价格（携程、飞猪、Booking）</li>
-                        <li><strong>游客实测：</strong>餐饮价格、游玩体验</li>
-                        <li><strong>Gemini AI：</strong>游玩路线优化、项目优先级、时间安排、特殊照顾建议、预算优化</li>
-                    </ul>
+            
+            <div class="footer">
+                <p>🎉 祝您全家春节愉快，龙马精神！</p>
+                <div class="source" style="text-align: center; border: none; margin-top: 20px;">
+                    最后更新：2026-02-15 · 来源：综合建议
                 </div>
-                <div class="source">最后更新：2026-02-15</div>
             </div>
-        </div>
-
-        <div class="header" style="padding: 20px;">
-            <p>🎉 祝您全家春节愉快，龙马精神！</p>
         </div>
     </div>
 </body>
