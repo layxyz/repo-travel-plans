@@ -525,6 +525,41 @@
             border-top: 1px solid #e0e0e0;
         }
 
+        /* 图片样式 */
+        .project-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-image:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px;
+            font-size: 0.9em;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
     </style>
 </head>
 <body>
@@ -554,82 +589,29 @@
                         <strong>🚗 交通方式</strong>
                         深圳福田 ↔ 香港迪士尼<br>
                         商务车往返直达
+                        <!-- 交通图片 -->
+                        <div class="image-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Hong_Kong_Disneyland_Transportation_Plaza.jpg/800px-Hong_Kong_Disneyland_Transportation_Plaza.jpg" 
+                                 alt="香港迪士尼交通广场" 
+                                 class="project-image">
+                            <div class="image-label">香港迪士尼交通广场</div>
+                        </div>
                     </div>
                     <div class="info-item">
                         <strong>🏨 住宿安排</strong>
                         迪士尼附近酒店<br>
                         2天1夜
+
+                        <!-- 酒店图片 -->
+                        <div class="image-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Hong_Kong_Disneyland_Hotel_Exterior.jpg/800px-Hong_Kong_Disneyland_Hotel_Exterior.jpg" 
+                                 alt="香港迪士尼酒店外观" 
+                                 class="project-image">
+                            <div class="image-label">香港迪士尼酒店</div>
+                        </div>
                     </div>
                 </div>
                 <div class="source">来源：用户提供需求</div>
-            </div>
-
-            <!-- 价格参考 -->
-            <div class="section">
-                <div class="section-title">💰 价格参考</div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-                    <div class="card">
-                        <div class="card-title">🎟️ 门票价格</div>
-                        <ul>
-                            <li><strong>成人1日票：</strong>约 HK$ 800+（春节涨价预估）</li>
-                            <li><strong>儿童1日票（3-11岁）：</strong>约 HK$ 600+（春节涨价预估）</li>
-                            <li><strong>2日票优惠：</strong>比买2张1日票便宜约 15-20%</li>
-                        </ul>
-                        <div class="source">来源：2025年香港迪士尼官网数据，2026年价格待确认</div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-title">⚡ 速通卡 (Premier Access)</div>
-                        <ul>
-                            <li><strong>热门项目：</strong>HK$ 120-200/人/项目</li>
-                            <li><strong>一般项目：</strong>HK$ 60-100/人/项目</li>
-                            <li><strong>建议购买：</strong>迷离大宅、灰熊山谷、铁甲奇侠</li>
-                        </ul>
-                        <div class="source">来源：香港迪士尼官网</div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-title">🌅 提前入园 (Magic Morning)</div>
-                        <ul>
-                            <li><strong>价格：</strong>约 HK$ 150-200/人</li>
-                            <li><strong>优势：</strong>提前30分钟入园，抢先体验热门项目</li>
-                        </ul>
-                        <div class="source">来源：香港迪士尼官网</div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-title">🚐 商务车包车</div>
-                        <ul>
-                            <li><strong>单程：</strong>约 RMB 800-1200/车（7座）</li>
-                            <li><strong>往返：</strong>约 RMB 1500-2200/车</li>
-                            <li><strong>春节预估：</strong>RMB 2000-3000/车（往返）</li>
-                        </ul>
-                        <div class="source">来源：深圳跨境包车市场调研（2025年数据）</div>
-                    </div>
-                </div>
-                
-                <div class="card" style="margin-top: 20px;">
-                    <div class="card-title">🏨 酒店与餐饮</div>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-                        <div>
-                            <strong>酒店参考：</strong>
-                            <ul>
-                                <li><strong>好莱坞酒店：</strong>HK$ 2-3.5k (春节 4-6k)</li>
-                                <li><strong>探索家酒店：</strong>HK$ 2.5-4k (春节 5-7k) <span class="badge badge-recommended">推荐</span></li>
-                                <li><strong>附近酒店：</strong>HK$ 1.5-2.5k (春节 3-4.5k)</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <strong>餐饮参考：</strong>
-                            <ul>
-                                <li><strong>快餐：</strong>HK$ 80-150/人</li>
-                                <li><strong>正餐：</strong>HK$ 200-400/人</li>
-                                <li><strong>园外：</strong>HK$ 60-120/人</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="source">来源：各大旅游平台及官网</div>
-                </div>
             </div>
 
             <!-- 游玩项目安排 -->
@@ -639,6 +621,15 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
                     <div class="card">
                         <div class="card-title" style="color: #4caf50;">🍃 轻松项目（长辈/儿童）</div>
+                        
+                        <!-- 小小世界图片 -->
+                        <div class="image-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hong_Kong_Disneyland_-_It%27s_a_Small_World.jpg/800px-Hong_Kong_Disneyland_-_It%27s_a_Small_World.jpg" 
+                                 alt="小小世界" 
+                                 class="project-image">
+                            <div class="image-label">小小世界</div>
+                        </div>
+                        
                         <ul>
                             <li><strong>小小世界</strong> <span class="badge badge-must">必玩</span></li>
                             <li><strong>迪士尼魔法书房</strong> <span class="badge badge-must">必看</span></li>
@@ -650,6 +641,15 @@
 
                     <div class="card">
                         <div class="card-title" style="color: #f44336;">🔥 中等刺激（成人）</div>
+                        
+                        <!-- 灰熊山谷图片 -->
+                        <div class="image-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Grizzly_Gulch_Hong_Kong_Disneyland.jpg/800px-Grizzly_Gulch_Hong_Kong_Disneyland.jpg" 
+                                 alt="灰熊山谷" 
+                                 class="project-image">
+                            <div class="image-label">灰熊山谷极速矿车</div>
+                        </div>
+                        
                         <ul>
                             <li><strong>灰熊山谷极速矿车</strong> <span class="badge badge-must">必玩</span></li>
                             <li><strong>迷离大宅</strong> <span class="badge badge-must">必玩</span></li>
@@ -660,6 +660,15 @@
 
                     <div class="card">
                         <div class="card-title" style="color: #2196f3;">🎈 儿童最爱</div>
+                        
+                        <!-- 玩具总动员图片 -->
+                        <div class="image-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Toy_Story_Land_Hong_Kong_Disneyland.jpg/800px-Toy_Story_Land_Hong_Kong_Disneyland.jpg" 
+                                 alt="玩具总动员大本营" 
+                                 class="project-image">
+                            <div class="image-label">玩具总动员大本营</div>
+                        </div>
+                        
                         <ul>
                             <li><strong>玩具总动员大本营</strong></li>
                             <li><strong>蚁侠与黄蜂女</strong> <span class="badge badge-recommended">推荐</span></li>
@@ -670,6 +679,15 @@
 
                     <div class="card">
                         <div class="card-title" style="color: #9c27b0;">🎭 演出和游行</div>
+                        
+                        <!-- 烟花图片 -->
+                        <div class="image-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Hong_Kong_Disneyland_Fireworks.jpg/800px-Hong_Kong_Disneyland_Fireworks.jpg" 
+                                 alt="迪士尼烟花" 
+                                 class="project-image">
+                            <div class="image-label">迪士尼烟花汇演</div>
+                        </div>
+                        
                         <ul>
                             <li><strong>"We Love Mickey!" 街头派对</strong></li>
                             <li><strong>星光亮影</strong> <span class="badge badge-must">夜间必看</span></li>
@@ -688,6 +706,14 @@
                 <div class="tips">
                     <div class="tips-title">💡 核心策略</div>
                     <p>采用逆时针路线，将热门且耗体力的项目放在上午，下午以看秀和舒缓项目为主。进门右手边的"明日世界"上午排队相对较短。</p>
+                </div>
+
+                <!-- 明日世界图片 -->
+                <div class="image-container" style="margin: 20px 0;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Tomorrowland_Hong_Kong_Disneyland.jpg/800px-Tomorrowland_Hong_Kong_Disneyland.jpg" 
+                         alt="明日世界" 
+                         class="project-image">
+                    <div class="image-label">明日世界</div>
                 </div>
 
                 <div class="route">
@@ -716,97 +742,6 @@
                 <div class="source">来源：Gemini AI 优化建议</div>
             </div>
 
-            <!-- 项目优先级表格 -->
-            <div class="section">
-                <div class="section-title">📊 项目优先级建议表</div>
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>区域</th>
-                                <th>项目</th>
-                                <th>指数</th>
-                                <th>适合人群</th>
-                                <th>Gemini 建议</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>明日世界</strong></td>
-                                <td>铁甲奇侠飞行之旅</td>
-                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td><strong>必玩。</strong>5岁男童最爱。排队超45分钟建议用尊享卡</td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td>蚁侠与黄蜂女</td>
-                                <td><span class="stars">⭐⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td><strong>新增推荐。</strong>互动射击，男孩喜欢，排队快</td>
-                            </tr>
-                            <tr>
-                                <td><strong>幻想世界</strong></td>
-                                <td>米奇魔法书房</td>
-                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td><strong>必看。</strong>室内空调，需提前30分钟排队</td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td>小小世界</td>
-                                <td><span class="stars">⭐⭐⭐⭐</span></td>
-                                <td>长辈/儿童</td>
-                                <td><strong>必玩。</strong>坐船吹空调，非常轻松</td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td>米奇幻想曲</td>
-                                <td><span class="stars">⭐⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td>3D电影，歇脚备选</td>
-                            </tr>
-                            <tr>
-                                <td><strong>反斗奇兵</strong></td>
-                                <td>转转弹弓狗</td>
-                                <td><span class="stars">⭐⭐⭐</span></td>
-                                <td>儿童</td>
-                                <td>排队极慢。>40分钟建议放弃</td>
-                            </tr>
-                            <tr>
-                                <td><strong>迷离庄园</strong></td>
-                                <td>迷离大宅</td>
-                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td><strong>必玩。</strong>视觉效果极佳，长辈也能接受</td>
-                            </tr>
-                            <tr>
-                                <td><strong>灰熊山谷</strong></td>
-                                <td>灰熊山极速矿车</td>
-                                <td><span class="stars">⭐⭐⭐⭐⭐</span></td>
-                                <td>成人</td>
-                                <td><strong>必玩。</strong>最好玩的过山车，长辈不宜</td>
-                            </tr>
-                            <tr>
-                                <td><strong>探险世界</strong></td>
-                                <td>森林河流之旅</td>
-                                <td><span class="stars">⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td>长辈喜欢，分语言通道</td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td>狮子王庆典</td>
-                                <td><span class="stars">⭐⭐⭐⭐</span></td>
-                                <td>全员</td>
-                                <td><strong>强烈推荐。</strong>场面震撼，下午休息腿脚最佳</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="source">来源：Gemini AI 优化建议</div>
-            </div>
-
             <!-- 详细行程表 -->
             <div class="section">
                 <div class="section-title">📓 详细行程 (2天1夜)</div>
@@ -831,7 +766,7 @@
                                 <div class="time">12:00</div>
                                 <div class="activity">午餐（园内或园外）</div>
                             </div>
-                            <div class="timeline timeline-item">
+                            <div class="timeline-item">
                                 <div class="time">13:00</div>
                                 <div class="activity">游玩轻松项目（小小世界、魔法书房）</div>
                             </div>
